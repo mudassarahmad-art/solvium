@@ -1,5 +1,11 @@
 
 import {
+  QrCode as SolviumQrIcon,
+  Receipt as SolviumReceiptIcon,
+  Wallet as SolviumWalletIcon,
+} from "lucide-react";
+
+import {
   Files as SolviumMergeIcon,
   Scissors as SolviumSplitIcon,
   Images as SolviumPhotoPdfIcon,
@@ -82,6 +88,49 @@ export interface ToolDefinition {
 }
 
 export const tools = [
+  {
+    id: "qr-generator",
+    name: "QR Portal Creator",
+    category: "business",
+    description: "Generate customizable QR codes for websites, text, Wi-Fi, email and contacts.",
+    keywords: [
+      "qr code", "qr generator", "wifi", "website",
+      "contact card", "barcode", "png", "svg"
+    ],
+    icon: SolviumQrIcon,
+    xp: 25,
+    guide: "Choose a QR type, enter your content, customize colors and download a tested QR code.",
+    example: "Create a QR code for your portfolio or business website.",
+  },
+  {
+    id: "invoice-generator",
+    name: "Invoice & Quotation Generator",
+    category: "business",
+    description: "Create professional invoices and quotations with automatic totals, tax and discounts.",
+    keywords: [
+      "invoice", "quotation", "bill", "receipt",
+      "business", "freelancer", "PKR", "PDF", "tax"
+    ],
+    icon: SolviumReceiptIcon,
+    xp: 35,
+    guide: "Enter business and client details, add products or services, review totals and print or save your document as a PDF.",
+    example: "Prepare a professional invoice for a freelance design project.",
+  },
+  {
+    id: "freelance-calculator",
+    name: "Freelance Payment Calculator",
+    category: "business",
+    description: "Estimate take-home earnings after platform fees, expenses and currency conversion.",
+    keywords: [
+      "freelance", "payment", "earnings", "income",
+      "hourly", "fees", "exchange rate", "USD", "PKR"
+    ],
+    icon: SolviumWalletIcon,
+    xp: 20,
+    guide: "Enter your project earnings, fees and manual exchange rate to calculate estimated net income.",
+    example: "Estimate a 500 USD project after platform fees and conversion into PKR.",
+  },
+
   {
     id: "pdf-merger",
     name: "PDF Merger",
