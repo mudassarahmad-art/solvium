@@ -1,3 +1,12 @@
+
+import {
+  Minimize2 as SolviumCompressIcon,
+  Scaling as SolviumResizeIcon,
+  Repeat2 as SolviumConvertIcon,
+  Crop as SolviumCropIcon,
+  Contact as SolviumPassportIcon
+} from "lucide-react";
+
 import {
   AlignLeft,
   Braces,
@@ -65,6 +74,119 @@ export interface ToolDefinition {
 }
 
 export const tools = [
+
+  {
+    id: "image-compressor",
+    name: "Image Compressor",
+    category: "images",
+    description:
+      "Reduce image file size using adjustable quality and optional target KB or MB.",
+    keywords: [
+      "compress image",
+      "compress jpg",
+      "reduce photo size",
+      "50kb",
+      "100kb",
+      "200kb",
+      "image quality",
+      "photo compression"
+    ],
+    icon: SolviumCompressIcon,
+    xp: 25,
+    guide:
+      "Select a JPG, PNG or WebP image. Choose an output format, adjust maximum quality and optionally enter a target size. Generate the result and check its actual file size before downloading.",
+    example:
+      "Try reducing a university admission photograph to approximately 100 KB. If the target cannot be reached, resize the image first."
+  },
+  {
+    id: "image-resizer",
+    name: "Image Resizer",
+    category: "images",
+    description:
+      "Resize images by pixels or percentage with optional aspect-ratio protection.",
+    keywords: [
+      "resize photo",
+      "image size",
+      "pixels",
+      "dimensions",
+      "instagram",
+      "facebook",
+      "youtube",
+      "linkedin",
+      "photo width height"
+    ],
+    icon: SolviumResizeIcon,
+    xp: 20,
+    guide:
+      "Upload an image, enter dimensions or select a percentage. Keep the aspect ratio locked to avoid distortion, or choose a social preset and use the crop controls.",
+    example:
+      "Create a 1280 by 720 pixel YouTube thumbnail from a larger photograph."
+  },
+  {
+    id: "image-converter",
+    name: "Image Format Converter",
+    category: "images",
+    description:
+      "Convert between JPG, PNG and WebP with transparent-area handling.",
+    keywords: [
+      "jpg to png",
+      "png to jpg",
+      "webp to jpg",
+      "jpg to webp",
+      "convert image",
+      "image format"
+    ],
+    icon: SolviumConvertIcon,
+    xp: 20,
+    guide:
+      "Choose your image, select the destination format and review transparency settings. JPG cannot preserve transparent pixels, so choose a background fill when converting.",
+    example:
+      "Convert a WebP image to JPG for a website or application that does not accept WebP."
+  },
+  {
+    id: "image-cropper",
+    name: "Image Crop Studio",
+    category: "images",
+    description:
+      "Frame your photograph with adjustable crop dimensions, zoom and positioning.",
+    keywords: [
+      "crop image",
+      "square photo",
+      "crop picture",
+      "aspect ratio",
+      "portrait",
+      "crop instagram"
+    ],
+    icon: SolviumCropIcon,
+    xp: 25,
+    guide:
+      "Choose a crop aspect ratio or enter custom output dimensions. Zoom in and move the image inside the frame using touch, mouse or range controls.",
+    example:
+      "Create a square social media profile photograph while keeping your face centered."
+  },
+  {
+    id: "passport-photo",
+    name: "Passport & Document Photo Resizer",
+    category: "images",
+    description:
+      "Prepare document photographs using custom dimensions and positioning controls.",
+    keywords: [
+      "passport photo",
+      "document photo",
+      "admission photo",
+      "35x45",
+      "600x600",
+      "2x2",
+      "application picture"
+    ],
+    icon: SolviumPassportIcon,
+    xp: 25,
+    guide:
+      "Choose the dimensions required by your application. Position the photograph inside the frame, adjust the zoom and inspect the output. Confirm all official requirements separately.",
+    example:
+      "Prepare a 600 by 600 pixel photograph for an application that requests those dimensions."
+  },
+
   {
     id: "word-counter",
     name: "Word & Character Counter",

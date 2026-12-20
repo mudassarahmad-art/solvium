@@ -1,3 +1,14 @@
+
+import { lazy as solviumLazy } from "react";
+
+import {
+  useParams as useSolviumToolParams
+} from "react-router-dom";
+
+import {
+  getTool as getSolviumTool
+} from "./data/tools";
+
 import {
   lazy,
   Suspense,
@@ -190,7 +201,7 @@ export default function App() {
                   </div>
                 }
               >
-                <TextWorkspace />
+                <SolviumToolRouter />
               </Suspense>
             }
           />
@@ -201,3 +212,24 @@ export default function App() {
     </>
   );
 }
+
+/*
+  SOLVIUM IMAGE WORKSPACE ROUTER
+*/
+
+const SolviumImageWorkspace = solviumLazy(
+  () => import("./tools/images/ImageWorkspace")
+);
+
+function SolviumToolRouter() {
+  const { toolId } = useSolviumToolParams();
+
+  const selectedTool = getSolviumTool(toolId ?? "");
+
+  if (String(selectedTool?.category) === "images") {
+    return <SolviumImageWorkspace />;
+  }
+
+  return <TextWorkspace />;
+}
+
