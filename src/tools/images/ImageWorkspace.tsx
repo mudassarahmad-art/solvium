@@ -1,3 +1,5 @@
+import UploadArena from "../../components/upload/UploadArena";
+
 
 import {
   useEffect,
@@ -17,11 +19,9 @@ import {
 } from "react-router-dom";
 
 import {
-  UploadCloud,
   Download,
   RotateCcw,
   ShieldCheck,
-  Image as ImageIcon,
   ArrowLeft,
   ScanLine,
   CheckCircle2,
@@ -787,61 +787,15 @@ function ImageEditor({ id }: { id: ToolId }) {
       )}
 
       {!bitmap && (
-        <div
-          className={
-            dragging
-              ? "il-upload il-dragging"
-              : "il-upload"
-          }
-          onDragOver={event => {
-            event.preventDefault();
-            setDragging(true);
-          }}
-          onDragLeave={() => setDragging(false)}
+        <UploadArena
+          busy={busy}
+          dragging={dragging}
+          onBrowse={() => inputRef.current?.click()}
           onDrop={onDrop}
-        >
-          <div className="il-reactor">
-            <div className="il-reactor-ring" />
-
-            <div className="il-reactor-ring il-ring-two" />
-
-            <button
-              type="button"
-              className="il-reactor-core"
-              onClick={() => inputRef.current?.click()}
-              disabled={busy}
-              aria-label="Choose an image"
-            >
-              <UploadCloud size={36} />
-            </button>
-          </div>
-
-          <h2>
-            {busy
-              ? "Reading your image…"
-              : "Drop an image into the lab"}
-          </h2>
-
-          <p>
-            JPG, PNG or WebP · Up to 20 MB
-          </p>
-
-          <button
-            type="button"
-            className="button primary"
-            disabled={busy}
-            onClick={() => inputRef.current?.click()}
-          >
-            <ImageIcon size={19} />
-
-            Browse images
-          </button>
-
-          <p className="il-hint">
-            Maximum 16 megapixels and 8192 pixels per side.
-            Animated images are exported as a single frame.
-          </p>
-        </div>
+          onDraggingChange={setDragging}
+          fileLabel="image"
+          formats="JPG, PNG or WebP · 20 MB · Maximum 16 megapixels"
+        />
       )}
 
       {bitmap && file && (

@@ -1,0 +1,923 @@
+
+/*
+  SOLVIUM INTERACTIVE UPLOAD ARENA
+*/
+
+.sv-upload-arena {
+  --arena-cyan: #71e4f4;
+  --arena-muted: #a9b8d7;
+  --arena-line: rgba(163, 185, 235, .15);
+
+  position: relative;
+
+  border: 1px solid rgba(141, 160, 236, .19);
+
+  border-radius: 27px;
+
+  background:
+    radial-gradient(
+      ellipse at 90% 0%,
+      rgba(94, 95, 224, .10),
+      transparent 55%
+    ),
+    linear-gradient(
+      135deg,
+      rgba(21, 30, 55, .89),
+      rgba(12, 17, 36, .92)
+    );
+
+  padding: 26px;
+
+  margin: 24px 0 35px;
+
+  box-shadow:
+    0 23px 70px rgba(0, 0, 0, .15),
+    inset 0 1px 0 rgba(255, 255, 255, .035);
+}
+
+.sv-arena-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 15px;
+
+  margin-bottom: 21px;
+}
+
+.sv-arena-kicker {
+  font-size: .68rem;
+  color: var(--arena-cyan);
+  letter-spacing: .18em;
+  font-weight: 700;
+  margin-bottom: 8px;
+}
+
+.sv-arena-header h2 {
+  font-size: 1.65rem;
+  color: #f0f5ff;
+}
+
+.sv-arena-private {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+
+  min-height: 36px;
+
+  padding: 8px 14px;
+
+  color: #7ce6bb;
+
+  font-size: .79rem;
+
+  background: rgba(58, 195, 140, .07);
+
+  border: 1px solid rgba(83, 211, 159, .15);
+
+  border-radius: 100px;
+}
+
+.sv-arena-modes {
+  display: inline-flex;
+
+  gap: 5px;
+
+  max-width: 100%;
+
+  padding: 6px;
+
+  background: rgba(5, 10, 25, .55);
+
+  border: 1px solid var(--arena-line);
+
+  border-radius: 17px;
+
+  margin-bottom: 19px;
+}
+
+.sv-mode {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+
+  min-height: 45px;
+  padding: 11px 20px;
+
+  border-radius: 12px;
+
+  border: 1px solid transparent;
+
+  background: transparent;
+
+  color: #a9b7d4;
+
+  font-size: .88rem;
+  font-weight: 600;
+
+  white-space: nowrap;
+
+  transition:
+    color .2s ease,
+    background .2s ease,
+    transform .2s ease;
+}
+
+.sv-mode:hover {
+  background: rgba(123, 129, 235, .09);
+  color: #ffffff;
+}
+
+.sv-mode-active {
+  background: linear-gradient(
+    115deg,
+    rgba(122, 89, 235, .33),
+    rgba(71, 122, 205, .26)
+  );
+
+  color: #e6ddff;
+
+  border-color: rgba(163, 141, 255, .30);
+
+  box-shadow:
+    0 5px 15px rgba(6, 10, 28, .16);
+}
+
+.sv-mode-active svg {
+  color: #9de5ff;
+}
+
+.sv-drop-area {
+  position: relative;
+
+  border-radius: 22px;
+
+  border: 1px solid rgba(122, 160, 225, .17);
+
+  background: rgba(7, 13, 30, .45);
+
+  overflow: hidden;
+
+  transition:
+    border-color .2s ease,
+    box-shadow .2s ease;
+}
+
+.sv-drop-active {
+  border-color: #70e9dd;
+
+  box-shadow:
+    0 0 0 4px rgba(75, 223, 205, .10),
+    0 0 35px rgba(68, 200, 233, .13);
+}
+
+.sv-arena-field {
+  position: relative;
+
+  width: 100%;
+
+  aspect-ratio: 900 / 420;
+
+  overflow: hidden;
+
+  isolation: isolate;
+}
+
+.sv-stadium-art {
+  display: block;
+
+  position: absolute;
+
+  inset: 0;
+
+  width: 100%;
+
+  height: 100%;
+
+  pointer-events: none;
+}
+
+.sv-arena-field::after {
+  content: "";
+
+  position: absolute;
+  inset: 0;
+
+  pointer-events: none;
+
+  z-index: 1;
+
+  background:
+    radial-gradient(
+      ellipse at center,
+      transparent 35%,
+      rgba(4, 9, 26, .20)
+    );
+
+  box-shadow:
+    inset 0 0 55px rgba(5, 10, 25, .20);
+}
+
+.sv-arena-ball {
+  position: absolute;
+
+  top: 82%;
+
+  left: 50%;
+
+  transform: translate(-50%, -50%);
+
+  width: 8.6%;
+
+  min-width: 48px;
+
+  max-width: 86px;
+
+  aspect-ratio: 1;
+
+  border: none;
+
+  padding: 0;
+
+  background: transparent;
+
+  border-radius: 50%;
+
+  z-index: 4;
+
+  cursor: grab !important;
+
+  touch-action: none;
+
+  user-select: none;
+
+  -webkit-user-select: none;
+
+  -webkit-tap-highlight-color: transparent;
+}
+
+.sv-arena-ball:focus-visible {
+  outline: 3px solid #e2ffff;
+  outline-offset: 6px;
+}
+
+.sv-ball-position {
+  width: 100%;
+  height: 100%;
+
+  display: block;
+
+  pointer-events: none;
+
+  transition: transform .16s ease;
+}
+
+.sv-ball-art {
+  display: block;
+
+  width: 100%;
+  height: 100%;
+
+  overflow: visible;
+
+  filter: drop-shadow(
+    0 8px 8px rgba(0, 0, 0, .32)
+  );
+
+  transition: transform .22s ease;
+}
+
+.sv-arena-ball:hover .sv-ball-art {
+  transform: translateY(-5px) rotate(-9deg);
+}
+
+.sv-arena-ball.sv-aiming {
+  cursor: grabbing !important;
+}
+
+.sv-aiming .sv-ball-position {
+  transition: none;
+}
+
+.sv-aiming .sv-ball-art {
+  transform: scale(1.08);
+
+  filter:
+    drop-shadow(
+      0 0 13px rgba(200, 244, 255, .38)
+    );
+}
+
+.sv-cricket-ball {
+  width: 7.2%;
+  max-width: 75px;
+}
+
+.sv-arena-ball.sv-shooting {
+  animation:
+    sv-football-shot .84s
+    cubic-bezier(.25, .64, .28, 1)
+    both;
+}
+
+.sv-arena-ball.sv-shooting.sv-cricket-ball {
+  animation:
+    sv-cricket-bowl .84s
+    cubic-bezier(.29, .65, .29, 1)
+    both;
+}
+
+.sv-shooting .sv-ball-art {
+  animation: sv-ball-spin .62s linear;
+}
+
+@keyframes sv-football-shot {
+  0% {
+    top: 82%;
+    left: 50%;
+    transform: translate(-50%, -50%) scale(1);
+    opacity: 1;
+  }
+
+  30% {
+    top: 57%;
+    left: 53%;
+    transform: translate(-50%, -50%) scale(.8);
+    opacity: 1;
+  }
+
+  56% {
+    top: 32%;
+    left: 50%;
+    transform: translate(-50%, -50%) scale(.48);
+    opacity: 1;
+  }
+
+  73% {
+    top: 35%;
+    transform: translate(-50%, -50%) scale(.39);
+    opacity: .3;
+  }
+
+  82% {
+    top: 35%;
+    opacity: 0;
+  }
+
+  85% {
+    top: 82%;
+    transform: translate(-50%, -50%) scale(.5);
+    opacity: 0;
+  }
+
+  100% {
+    top: 82%;
+    transform: translate(-50%, -50%) scale(1);
+    opacity: 1;
+  }
+}
+
+@keyframes sv-cricket-bowl {
+  0% {
+    top: 82%;
+    left: 50%;
+    transform: translate(-50%, -50%) scale(1);
+    opacity: 1;
+  }
+
+  25% {
+    top: 58%;
+    left: 47%;
+    transform: translate(-50%, -50%) scale(.78);
+  }
+
+  37% {
+    top: 61%;
+    left: 48%;
+    transform: translate(-50%, -50%) scale(.65);
+  }
+
+  58% {
+    top: 33%;
+    left: 50%;
+    transform: translate(-50%, -50%) scale(.48);
+  }
+
+  72% {
+    top: 40%;
+    left: 55%;
+    opacity: 0;
+  }
+
+  82% {
+    top: 82%;
+    left: 50%;
+    opacity: 0;
+  }
+
+  100% {
+    top: 82%;
+    left: 50%;
+    transform: translate(-50%, -50%) scale(1);
+    opacity: 1;
+  }
+}
+
+@keyframes sv-ball-spin {
+  from {
+    transform: rotate(0deg);
+  }
+
+  to {
+    transform: rotate(540deg);
+  }
+}
+
+.sv-aim-line {
+  animation: sv-aim-flow 2.8s linear infinite;
+}
+
+@keyframes sv-aim-flow {
+  to {
+    stroke-dashoffset: -34;
+  }
+}
+
+.sv-net-hit {
+  transform-box: fill-box;
+  transform-origin: center;
+
+  animation: sv-goal-reaction .44s ease .35s;
+}
+
+@keyframes sv-goal-reaction {
+  0% {
+    transform: scale(1);
+  }
+
+  40% {
+    transform: scale(1.06, .88);
+  }
+
+  70% {
+    transform: scale(.97, 1.05);
+  }
+
+  100% {
+    transform: scale(1);
+  }
+}
+
+.sv-bail-left,
+.sv-bail-right,
+.sv-stump-hit {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.sv-bail-left {
+  animation: sv-left-bail .48s ease .35s;
+}
+
+.sv-bail-right {
+  animation: sv-right-bail .48s ease .35s;
+}
+
+.sv-stump-hit {
+  transform-origin: bottom;
+  animation: sv-wicket-hit .42s ease .35s;
+}
+
+@keyframes sv-left-bail {
+  0% {
+    transform: translate(0, 0) rotate(0);
+  }
+
+  60% {
+    transform: translate(-47px, -31px) rotate(-145deg);
+  }
+
+  100% {
+    transform: translate(0, 0) rotate(0);
+  }
+}
+
+@keyframes sv-right-bail {
+  0% {
+    transform: translate(0, 0) rotate(0);
+  }
+
+  60% {
+    transform: translate(47px, -27px) rotate(140deg);
+  }
+
+  100% {
+    transform: translate(0, 0) rotate(0);
+  }
+}
+
+@keyframes sv-wicket-hit {
+  0% {
+    transform: rotate(0);
+  }
+
+  45% {
+    transform: rotate(15deg);
+  }
+
+  70% {
+    transform: rotate(-8deg);
+  }
+
+  100% {
+    transform: rotate(0);
+  }
+}
+
+.sv-celebration {
+  transform-box: fill-box;
+  transform-origin: center;
+  opacity: 0;
+  animation: sv-hit-particles .55s ease forwards;
+}
+
+@keyframes sv-hit-particles {
+  0% {
+    opacity: 0;
+    transform: translateY(0) scale(.4);
+  }
+
+  35% {
+    opacity: 1;
+  }
+
+  100% {
+    opacity: 0;
+    transform: translateY(-38px) scale(1.25);
+  }
+}
+
+.sv-drop-overlay {
+  position: absolute;
+
+  inset: 0;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
+  gap: 14px;
+
+  z-index: 6;
+
+  background: rgba(9, 24, 41, .82);
+
+  backdrop-filter: blur(7px);
+
+  color: #b1fff0;
+
+  font-size: 1.25rem;
+
+  pointer-events: none;
+}
+
+.sv-arena-instruction {
+  display: flex;
+  align-items: center;
+  gap: 17px;
+
+  padding: 22px 25px;
+
+  border-top: 1px solid var(--arena-line);
+
+  background: rgba(15, 25, 45, .75);
+}
+
+.sv-arena-instruction > div:nth-child(2) {
+  flex: 1;
+}
+
+.sv-arena-instruction h3 {
+  color: #edf5ff;
+  font-size: 1.13rem;
+  margin-bottom: 5px;
+}
+
+.sv-arena-instruction p {
+  font-size: .88rem;
+  color: var(--arena-muted);
+}
+
+.sv-action-symbol {
+  display: grid;
+  place-items: center;
+
+  width: 49px;
+  height: 49px;
+
+  flex-shrink: 0;
+
+  color: #90e7f8;
+
+  border-radius: 15px;
+
+  background: rgba(76, 200, 233, .09);
+
+  border: 1px solid rgba(76, 200, 233, .17);
+}
+
+.sv-arena-play {
+  display: inline-flex;
+  gap: 8px;
+  align-items: center;
+  justify-content: center;
+
+  min-height: 45px;
+
+  padding: 12px 20px;
+
+  border-radius: 13px;
+
+  background: rgba(82, 211, 174, .12);
+
+  border: 1px solid rgba(82, 211, 174, .26);
+
+  color: #88f1c9;
+
+  font-size: .88rem;
+
+  font-weight: 650;
+}
+
+.sv-arena-play:hover {
+  background: rgba(82, 211, 174, .2);
+  transform: translateY(-2px);
+}
+
+.sv-arena-bottom {
+  display: flex;
+
+  justify-content: space-between;
+  align-items: center;
+
+  gap: 20px;
+
+  padding: 23px 25px;
+
+  border-top: 1px solid var(--arena-line);
+}
+
+.sv-arena-bottom strong {
+  display: block;
+  color: #dce7fc;
+  margin-bottom: 5px;
+  font-size: .93rem;
+}
+
+.sv-arena-bottom p {
+  font-size: .84rem;
+  color: var(--arena-muted);
+}
+
+.sv-arena-browse {
+  flex-shrink: 0;
+  min-height: 49px;
+}
+
+.sv-arena-formats {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+
+  padding: 18px 3px 0;
+
+  font-size: .79rem;
+
+  color: var(--arena-muted);
+}
+
+.sv-quick-upload {
+  min-height: 270px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+
+  gap: 17px;
+
+  text-align: center;
+
+  padding: 35px 20px;
+
+  background:
+    radial-gradient(
+      ellipse at center,
+      rgba(71, 151, 229, .1),
+      transparent 70%
+    );
+}
+
+.sv-quick-core {
+  width: 90px;
+  height: 90px;
+
+  display: grid;
+  place-items: center;
+
+  color: #a4e7fa;
+
+  border-radius: 25px;
+
+  border: 1px solid rgba(117, 197, 255, .34);
+
+  background: linear-gradient(
+    145deg,
+    #243d68,
+    #1d2550
+  );
+}
+
+.sv-quick-core:hover {
+  transform: translateY(-4px);
+  border-color: #87e6ff;
+}
+
+.sv-quick-upload h3 {
+  font-size: 1.35rem;
+}
+
+.sv-quick-upload p {
+  font-size: .9rem;
+}
+
+/* Selected image enters the laboratory */
+
+.image-lab .il-filebar {
+  animation: sv-file-arrival .38s ease-out both;
+}
+
+.image-lab .il-grid {
+  animation: sv-workspace-arrival .4s ease-out both;
+}
+
+@keyframes sv-file-arrival {
+  from {
+    opacity: .3;
+    transform: translateY(-13px) scale(.985);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes sv-workspace-arrival {
+  from {
+    opacity: .35;
+    transform: translateY(14px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Tablet */
+
+@media (max-width: 800px) {
+  .sv-upload-arena {
+    padding: 20px;
+  }
+
+  .sv-arena-instruction,
+  .sv-arena-bottom {
+    padding: 20px;
+  }
+
+  .sv-mode {
+    padding-inline: 15px;
+  }
+}
+
+/* Mobile */
+
+@media (max-width: 590px) {
+  .sv-upload-arena {
+    padding: 13px;
+    border-radius: 21px;
+  }
+
+  .sv-arena-header {
+    padding: 5px 3px;
+    gap: 10px;
+  }
+
+  .sv-arena-header h2 {
+    font-size: 1.35rem;
+  }
+
+  .sv-arena-private {
+    font-size: .72rem;
+    padding: 7px 10px;
+  }
+
+  .sv-arena-kicker {
+    font-size: .61rem;
+  }
+
+  .sv-arena-modes {
+    width: 100%;
+    display: grid;
+
+    grid-template-columns:
+      repeat(3, minmax(0, 1fr));
+
+    padding: 4px;
+    gap: 4px;
+  }
+
+  .sv-mode {
+    flex-direction: column;
+    gap: 5px;
+
+    min-height: 60px;
+
+    font-size: .73rem;
+
+    padding: 8px 3px;
+
+    white-space: normal;
+  }
+
+  .sv-arena-field {
+    aspect-ratio: 900 / 420;
+  }
+
+  .sv-arena-ball {
+    min-width: 44px;
+  }
+
+  .sv-arena-instruction {
+    padding: 16px;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+
+  .sv-action-symbol {
+    width: 41px;
+    height: 41px;
+  }
+
+  .sv-arena-instruction > div:nth-child(2) {
+    min-width: 140px;
+  }
+
+  .sv-arena-instruction h3 {
+    font-size: 1rem;
+  }
+
+  .sv-arena-instruction p {
+    font-size: .8rem;
+  }
+
+  .sv-arena-play {
+    width: 100%;
+    min-height: 45px;
+  }
+
+  .sv-arena-bottom {
+    align-items: stretch;
+    flex-direction: column;
+    padding: 17px;
+    gap: 15px;
+  }
+
+  .sv-arena-browse {
+    width: 100%;
+  }
+
+  .sv-arena-formats {
+    flex-direction: column;
+    font-size: .75rem;
+    padding: 15px 4px 2px;
+  }
+
+  .sv-quick-upload {
+    min-height: 240px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sv-upload-arena *,
+  .image-lab .il-filebar,
+  .image-lab .il-grid {
+    animation: none !important;
+    transition: none !important;
+  }
+}
