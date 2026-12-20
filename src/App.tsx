@@ -226,6 +226,10 @@ function SolviumToolRouter() {
 
   const selectedTool = getSolviumTool(toolId ?? "");
 
+  if (String(selectedTool?.category) === "documents") {
+    return <SolviumPdfWorkspace />;
+  }
+
   if (String(selectedTool?.category) === "images") {
     return <SolviumImageWorkspace />;
   }
@@ -233,3 +237,8 @@ function SolviumToolRouter() {
   return <TextWorkspace />;
 }
 
+
+
+const SolviumPdfWorkspace = solviumLazy(
+  () => import("./tools/pdf/PdfWorkspace")
+);

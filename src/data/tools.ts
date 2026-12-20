@@ -1,5 +1,13 @@
 
 import {
+  Files as SolviumMergeIcon,
+  Scissors as SolviumSplitIcon,
+  Images as SolviumPhotoPdfIcon,
+  PanelsTopLeft as SolviumOrganizeIcon,
+  FileDown as SolviumPdfCompressIcon,
+} from "lucide-react";
+
+import {
   Minimize2 as SolviumCompressIcon,
   Scaling as SolviumResizeIcon,
   Repeat2 as SolviumConvertIcon,
@@ -74,6 +82,77 @@ export interface ToolDefinition {
 }
 
 export const tools = [
+  {
+    id: "pdf-merger",
+    name: "PDF Merger",
+    category: "documents",
+    description: "Combine PDF documents, rearrange pages and export one organized file.",
+    keywords: [
+      "merge pdf", "combine pdf", "join documents",
+      "assignment", "multiple files", "attach pages"
+    ],
+    icon: SolviumMergeIcon,
+    xp: 30,
+    guide: "Choose two or more PDF documents. Arrange, rotate or remove pages. Assemble and download the combined PDF.",
+    example: "Combine your assignment, cover page and supporting documents.",
+  },
+  {
+    id: "pdf-splitter",
+    name: "PDF Splitter",
+    category: "documents",
+    description: "Extract selected PDF pages or split documents into separate files.",
+    keywords: [
+      "split pdf", "extract pages", "separate documents",
+      "pdf cutter", "page range", "zip"
+    ],
+    icon: SolviumSplitIcon,
+    xp: 25,
+    guide: "Choose a PDF document. Select pages or enter page ranges. Cut your ticket and download the result.",
+    example: "Extract pages 1-3 and 7 from your notes.",
+  },
+  {
+    id: "jpg-to-pdf",
+    name: "JPG to PDF",
+    category: "documents",
+    description: "Turn multiple JPG and PNG images into an ordered PDF document.",
+    keywords: [
+      "jpg to pdf", "jpeg to pdf", "png to pdf",
+      "photos", "image document", "assignment", "scan"
+    ],
+    icon: SolviumPhotoPdfIcon,
+    xp: 25,
+    guide: "Select JPG or PNG images. Arrange images and choose the page layout. Produce and download your PDF.",
+    example: "Combine photographs of handwritten homework into one PDF.",
+  },
+  {
+    id: "pdf-organizer",
+    name: "PDF Page Organizer",
+    category: "documents",
+    description: "Reorder, rotate and remove PDF pages with a visual document wall.",
+    keywords: [
+      "organize pdf", "reorder pages", "rotate pdf",
+      "delete pages", "sort pages", "arrange document"
+    ],
+    icon: SolviumOrganizeIcon,
+    xp: 30,
+    guide: "Choose a PDF document. Move, rotate or remove pages. Download the organized document.",
+    example: "Correct the order of scanned lecture notes.",
+  },
+  {
+    id: "pdf-compressor",
+    name: "PDF Compressor",
+    category: "documents",
+    description: "Reduce PDF size with structural or image-based compression options.",
+    keywords: [
+      "compress pdf", "reduce pdf size", "smaller pdf",
+      "optimize document", "email attachment", "kb", "mb"
+    ],
+    icon: SolviumPdfCompressIcon,
+    xp: 30,
+    guide: "Choose a PDF and compression method. Review quality and document preservation options. Compare the actual output size before downloading.",
+    example: "Try reducing a scanned document before submitting it online.",
+  },
+
 
   {
     id: "image-compressor",
