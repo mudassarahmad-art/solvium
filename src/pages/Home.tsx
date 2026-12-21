@@ -1,3 +1,1 @@
-import SolviumStudio from "./SolviumStudio";
-
-export default SolviumStudio;
+export { default } from "./CinematicHome";

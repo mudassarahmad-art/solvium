@@ -889,8 +889,8 @@ export default function SolviumStudio() {
               Pin frequently used tools for quick access.
             </span>
 
-            <Link to="/explore">
-              Open full explorer
+            <Link to="/explore?view=detailed">
+              Detailed tool descriptions
               <ArrowUpRight size={15} />
             </Link>
           </div>
