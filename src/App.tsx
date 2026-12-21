@@ -226,6 +226,10 @@ function SolviumToolRouter() {
 
   const selectedTool = getSolviumTool(toolId ?? "");
 
+  if (String(selectedTool?.category) === "career") {
+    return <SolviumCareerWorkspace />;
+  }
+
   if (String(selectedTool?.category) === "business") {
     return <SolviumBusinessWorkspace />;
   }
@@ -250,4 +254,9 @@ const SolviumPdfWorkspace = solviumLazy(
 
 const SolviumBusinessWorkspace = solviumLazy(
   () => import("./tools/business/BusinessWorkspace")
+);
+
+
+const SolviumCareerWorkspace = solviumLazy(
+  () => import("./tools/career/CareerWorkspace")
 );

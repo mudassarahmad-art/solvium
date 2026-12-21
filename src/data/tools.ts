@@ -1,5 +1,12 @@
 
 import {
+  FileUser as SolviumCareerBuilderIcon,
+  ScanLine as SolviumCareerAnalyzerIcon,
+  Mail as SolviumLetterIcon,
+  BriefcaseBusiness as SolviumMatcherIcon,
+} from "lucide-react";
+
+import {
   QrCode as SolviumQrIcon,
   Receipt as SolviumReceiptIcon,
   Wallet as SolviumWalletIcon,
@@ -88,6 +95,63 @@ export interface ToolDefinition {
 }
 
 export const tools = [
+  {
+    id: "cv-builder",
+    name: "Professional CV Builder",
+    category: "career",
+    description: "Build a professional CV with live preview, guided sections and a transparent readiness review.",
+    keywords: [
+      "cv", "resume", "student", "graduate",
+      "job", "portfolio", "career", "ats", "builder"
+    ],
+    icon: SolviumCareerBuilderIcon,
+    xp: 50,
+    guide: "Choose your career profile, enter your genuine qualifications and experience, review the suggestions and save your CV as PDF.",
+    example: "Build a student CV highlighting university projects and practical skills.",
+  },
+  {
+    id: "cv-analyzer",
+    name: "CV & Resume Analyzer",
+    category: "career",
+    description: "Review resume text for missing sections, weak descriptions and basic readability indicators.",
+    keywords: [
+      "resume analysis", "cv checker", "ats",
+      "pdf", "docx", "career", "resume review"
+    ],
+    icon: SolviumCareerAnalyzerIcon,
+    xp: 35,
+    guide: "Upload a text-based PDF or DOCX, verify extracted text and review the rule-based suggestions.",
+    example: "Check your CV for missing education and vague project descriptions.",
+  },
+  {
+    id: "cover-letter",
+    name: "Cover Letter Studio",
+    category: "career",
+    description: "Prepare a personalized, editable cover letter using your real qualifications and job information.",
+    keywords: [
+      "cover letter", "application", "job",
+      "hiring", "employment", "letter", "graduate"
+    ],
+    icon: SolviumLetterIcon,
+    xp: 30,
+    guide: "Enter your target job and supporting experience, edit the generated draft and review it before saving.",
+    example: "Prepare an application letter for a graduate internship.",
+  },
+  {
+    id: "job-matcher",
+    name: "Job Description Matcher",
+    category: "career",
+    description: "Compare your CV against job requirements and identify matched and missing keywords.",
+    keywords: [
+      "job description", "skills", "matching",
+      "keyword", "cv", "resume", "job requirements"
+    ],
+    icon: SolviumMatcherIcon,
+    xp: 30,
+    guide: "Enter your resume and a job description, compare literal keyword coverage and identify relevant improvements.",
+    example: "Compare a software developer CV against a frontend job description.",
+  },
+
   {
     id: "qr-generator",
     name: "QR Portal Creator",
