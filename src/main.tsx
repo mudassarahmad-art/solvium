@@ -1,3 +1,4 @@
+import SolviumCommandPalette from "./components/navigation/CommandPalette";
 import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
 import { BrowserRouter } from "react-router-dom";
@@ -22,7 +23,10 @@ createRoot(root).render(
     <BrowserRouter>
       <MotionConfig reducedMotion="user">
         <WorkspaceProvider>
-          <App />
+          <>
+  <App />
+  <SolviumCommandPalette />
+</>
         </WorkspaceProvider>
       </MotionConfig>
     </BrowserRouter>
