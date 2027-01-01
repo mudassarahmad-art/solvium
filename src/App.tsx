@@ -253,10 +253,10 @@ const SolviumPdfWorkspace = solviumLazy(
 
 
 const SolviumBusinessWorkspace = solviumLazy(
-  () => import("./tools/business/BusinessWorkspace")
+  () => import("./tools/pro/BusinessBridge")
 );
 
 
 const SolviumCareerWorkspace = solviumLazy(
-  () => import("./tools/career/CareerWorkspace")
+  () => import("./tools/pro/CareerBridge")
 );
