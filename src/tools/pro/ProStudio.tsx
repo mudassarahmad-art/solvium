@@ -1,3 +1,4 @@
+import { parseCVDraft, parseInvoiceDraft, readLogo } from "./draftSafety";
 
 import { useRef, useState } from "react";
 import type { CSSProperties, ReactNode } from "react";
@@ -397,7 +398,7 @@ function ProfessionalCV() {
   return (
     <div className="pro-layout">
       <div className="pro-editor">
-        <DraftControls kind="cv" data={cv} restore={(v) => update("summary", (v as CVState).summary)} />
+        <DraftControls kind="cv" data={cv} restore={(v) => { setCV(parseCVDraft<CVState>(v)); setReviewed(false); setConfirmed(false); }} />
 
         <Panel title="🎨 01 · Professional Template & Design" expanded>
           <div className="pro-templates">
@@ -598,6 +599,7 @@ function ProfessionalCV() {
 function ProfessionalInvoice() {
   const [invoice, setInvoice] = useState<InvoiceState>(newInvoice);
   const [logo, setLogo] = useState("");
+  const [logoError, setLogoError] = useState("");
   const [confirmed, setConfirmed] = useState(false);
 
   function update<K extends keyof InvoiceState>(key: K, value: InvoiceState[K]) {
@@ -618,19 +620,18 @@ function ProfessionalInvoice() {
 
   async function handleLogo(file: File) {
     try {
-      if (file.size > 2 * 1024 * 1024) throw new Error("Logo must be under 2MB");
-      const reader = new FileReader();
-      reader.onload = () => setLogo(String(reader.result));
-      reader.readAsDataURL(file);
-    } catch {
-      // ignore
+      setLogoError("");
+      setLogo(await readLogo(file));
+      setConfirmed(false);
+    } catch (err) {
+      setLogoError(err instanceof Error ? err.message : "Could not read this logo.");
     }
   }
 
   return (
     <div className="pro-layout">
       <div className="pro-editor">
-        <DraftControls kind="invoice" data={invoice} restore={(v) => setInvoice(v as InvoiceState)} />
+        <DraftControls kind="invoice" data={invoice} restore={(v) => { setInvoice(parseInvoiceDraft<InvoiceState>(v)); setConfirmed(false); }} />
 
         <Panel title="🎨 01 · Invoice Template & Branding" expanded>
           <div className="pro-templates">
@@ -660,11 +661,13 @@ function ProfessionalInvoice() {
               accept="image/png,image/jpeg"
               onChange={(e) => {
                 const f = e.currentTarget.files?.[0];
+                e.currentTarget.value = "";
                 if (f) void handleLogo(f);
               }}
             />
           </label>
 
+          {logoError && <p className="pro-help" role="alert">{logoError}</p>}
           {logo && (
             <button type="button" onClick={() => setLogo("")}>
               <Trash2 size={14} /> Remove Uploaded Logo
