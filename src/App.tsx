@@ -1,3 +1,4 @@
+import "./preloadTools";
 
 import { lazy as solviumLazy } from "react";
 
