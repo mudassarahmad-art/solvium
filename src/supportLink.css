@@ -1,0 +1,11 @@
+.brand-group { position: relative; display: flex; align-items: center; gap: 14px; }
+.support summary { list-style: none; cursor: pointer; font-size: 13px; color: #9aa8bb; white-space: nowrap; }
+.support summary::-webkit-details-marker { display: none; }
+.support summary:hover { color: #76e8cb; }
+.support-panel {
+  position: absolute; top: calc(100% + 10px); left: 0; z-index: 100;
+  width: min(280px, 85vw); padding: 14px; font-size: 13px; overflow-wrap: anywhere;
+  color: #e6edf5; background: #101722; border: 1px solid #263449; border-radius: 12px;
+}
+.support-panel a { color: #76e8cb; }
+@media (max-width: 420px) { .support summary span { display: none; } }

@@ -1,3 +1,4 @@
+import SupportLink from "../../SupportLink";
 import { useEffect, useState } from "react";
 
 import {
@@ -60,6 +61,7 @@ export default function Shell() {
 
       <header className="site-header">
         <div className="container header-inner">
+          <div className="brand-group">
           <Link
             className="brand"
             to="/"
@@ -76,6 +78,8 @@ export default function Shell() {
               Sol<span className="brand-accent">vium</span>
             </span>
           </Link>
+          <SupportLink />
+          </div>
 
           <nav
             id="main-navigation"
